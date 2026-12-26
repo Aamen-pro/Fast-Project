@@ -33,15 +33,21 @@ def read_idx(path):
 def load_mnist():
     # Accept the flat files supplied with the project or their nested copies.
     def locate(name):
-        matches = list(DATA.rglob(name))
+        matches = [
+            path for path in DATA.rglob(name)
+            if path.is_file()
+        ]
+
         if not matches:
             raise FileNotFoundError(f"Missing {name} under {DATA}")
+
         return matches[0]
 
     x = read_idx(locate("train-images-idx3-ubyte"))
     y = read_idx(locate("train-labels-idx1-ubyte"))
     xt = read_idx(locate("t10k-images-idx3-ubyte"))
     yt = read_idx(locate("t10k-labels-idx1-ubyte"))
+
     return x, y.astype(np.int64), xt, yt.astype(np.int64)
 
 
