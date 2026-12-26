@@ -12,7 +12,7 @@ from sklearn.model_selection import train_test_split
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
-g
+
 DATA = Path(__file__).parent / "archive"
 EPOCHS, BATCH, HIDDEN, SEED = 5, 128, 128, 42
 
@@ -51,6 +51,7 @@ def extract_features(images):
 
 
 ###### Person Two  ######################
+
 def train_scratch(x, y, xv, yv):
     rng = np.random.default_rng(SEED)
     w1 = rng.normal(0, np.sqrt(2 / x.shape[1]), (x.shape[1], HIDDEN)).astype(np.float32)
@@ -125,7 +126,6 @@ def train_builtin(x, y, xv, yv):
     return model, history
 
 
-###### Person Four ######################
 def plot_results(histories, path="training_curves.png"):
     """Plot training/validation losses and accuracies in separate figures."""
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
@@ -140,7 +140,7 @@ def plot_results(histories, path="training_curves.png"):
         ax.legend(fontsize=8); ax.grid(alpha=.25)
     fig.tight_layout(); fig.savefig(path, dpi=150); plt.close(fig)
 
-
+###### Person Four ######################
 def save_report(y, predictions, histories, path="comparison_report.pdf"):
     with PdfPages(path) as pdf:
         fig, ax = plt.subplots(figsize=(8.3, 11.7)); ax.axis("off")
